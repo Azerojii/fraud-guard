@@ -1,0 +1,234 @@
+/* Fraud Guard — Cyber-security analyst dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:              #0D0F12;
+  --surface:         #14171A;
+  --surface-2:       #1A1E24;
+  --surface-3:       #1F242C;
+  --border:          #1E2530;
+  --border-soft:     #252D38;
+
+  --text:            #FFFFFF;
+  --text-secondary:  #C8D0DA;
+  --text-muted:      #8892A0;
+  --text-dim:        #4A5568;
+
+  --green:        #2ECC71;
+  --green-soft:   rgba(46,204,113,0.12);
+  --red:          #E74C3C;
+  --red-soft:     rgba(231,76,60,0.12);
+  --red-mid:      rgba(231,76,60,0.25);
+  --blue:         #3498DB;
+  --blue-soft:    rgba(52,152,219,0.12);
+  --yellow:       #F39C12;
+  --yellow-soft:  rgba(243,156,18,0.12);
+  --purple:       #9B59B6;
+  --cyan:         #00D4FF;
+
+  --skeleton-a:   #1A1E24;
+  --skeleton-b:   #252D38;
+
+  --font:      "Inter", system-ui, sans-serif;
+  --mono:      "JetBrains Mono", monospace;
+  --radius:    8px;
+  --radius-sm: 5px;
+}
+
+/* ── Light mode overrides ── */
+[data-theme="light"] {
+  --bg:              #F2F4F7;
+  --surface:         #FFFFFF;
+  --surface-2:       #F7F9FC;
+  --surface-3:       #EDF1F7;
+  --border:          #D4DCE9;
+  --border-soft:     #B8C9DD;
+
+  --text:            #0D1117;
+  --text-secondary:  #374151;
+  --text-muted:      #6B7280;
+  --text-dim:        #9CA3AF;
+
+  --green-soft:   rgba(46,204,113,0.1);
+  --red-soft:     rgba(231,76,60,0.08);
+  --red-mid:      rgba(231,76,60,0.18);
+  --blue-soft:    rgba(52,152,219,0.08);
+  --yellow-soft:  rgba(243,156,18,0.08);
+
+  --skeleton-a:   #E8EDF5;
+  --skeleton-b:   #D4DCE9;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 2px; }
+
+button {
+  font-family: var(--font);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+input, textarea, select {
+  font-family: var(--font);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus { border-color: var(--blue); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mono { font-family: var(--mono); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tag-green  { background: var(--green-soft);  color: var(--green); }
+.tag-red    { background: var(--red-soft);    color: var(--red); }
+.tag-blue   { background: var(--blue-soft);   color: var(--blue); }
+.tag-yellow { background: var(--yellow-soft); color: var(--yellow); }
+
+.delta-up   { color: var(--green); }
+.delta-down { color: var(--red); }
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Animations ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px currentColor; }
+  50%       { opacity: 0.35; box-shadow: 0 0 2px currentColor; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -500px 0; }
+  100% { background-position: 500px 0; }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(231,76,60,0); }
+  50%       { box-shadow: 0 0 0 2px rgba(231,76,60,0.15); }
+}
+
+/* ── Skeleton loader ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 50%, var(--skeleton-a) 75%);
+  background-size: 500px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+}
+
+/* ── Fade-in utility ── */
+.fade-in {
+  animation: fadeIn 0.18s ease forwards;
+}
+
+/* ── Pill filter buttons ── */
+.pill-btn {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font);
+  white-space: nowrap;
+}
+.pill-btn:hover { color: var(--text-muted); border-color: var(--border-soft); }
+
+.pill-btn.pill-active-all    { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); color: var(--text); }
+.pill-btn.pill-active-red    { background: var(--red-soft);    border-color: var(--red);    color: var(--red); }
+.pill-btn.pill-active-yellow { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
+.pill-btn.pill-active-green  { background: var(--green-soft);  border-color: var(--green);  color: var(--green); }
+.pill-btn.pill-active-blue   { background: var(--blue-soft);   border-color: var(--blue);   color: var(--blue); }
+
+/* ── Alert table row hover ── */
+.alert-row { cursor: pointer; transition: background 0.1s; }
+.alert-row:hover td { background: rgba(52,152,219,0.04) !important; }
+
+/* ── Slide-in utility (left) ── */
+.slide-in {
+  animation: slideInLeft 0.2s ease forwards;
+}
+
+/* ── High-risk glow for critical alert rows ── */
+.alert-row-critical td:first-child {
+  border-left: 2px solid #E74C3C;
+}
+
+/* ── Metric card hover ── */
+.metric-card-hover:hover {
+  border-color: rgba(46,204,113,0.3) !important;
+  box-shadow: 0 0 0 1px rgba(46,204,113,0.1);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* ── AI quick-query chips ── */
+.ai-chip:hover {
+  color: var(--text-muted) !important;
+  border-color: var(--border-soft) !important;
+  background: rgba(255,255,255,0.03) !important;
+}
+
+/* ── Focus ring ── */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
